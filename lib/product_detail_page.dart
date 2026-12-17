@@ -71,7 +71,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
               p['image'],
               height: 320,
               width: double.infinity,
-              fit: BoxFit.cover,
+              fit: BoxFit.contain,
             ),
             Padding(
               padding: const EdgeInsets.all(16),
