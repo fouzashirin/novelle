@@ -6,6 +6,7 @@ import 'search_page.dart';
 import 'cartpage.dart';
 import 'wishlist_page.dart';
 import 'profile_page.dart';
+import 'signup_page.dart';
 
 class NovellePage extends StatefulWidget {
   const NovellePage({super.key});
@@ -122,35 +123,53 @@ class _NovellePageState extends State<NovellePage> {
             Icon(Icons.face, color: Colors.blue, size: 20),
           ],
         ),
-        actions: [
-          Stack(
-            children: [
-              IconButton(
-                onPressed: () => openPage(const CartPage()),
-                icon: const Icon(
-                  Icons.shopping_cart_outlined,
-                  color: Colors.black,
-                ),
+        
+actions: [
+  // Signup Icon
+  IconButton(
+    onPressed: () {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => const SignupPage(),
+        ),
+      );
+    },
+    icon: const Icon(
+      Icons.person_add_alt_1,
+      color: Colors.black,
+    ),
+  ),
+
+  // Cart Icon
+  Stack(
+    children: [
+      IconButton(
+        onPressed: () => openPage(const CartPage()),
+        icon: const Icon(
+          Icons.shopping_cart_outlined,
+          color: Colors.black,
+        ),
+      ),
+      if (cartItems.isNotEmpty)
+        Positioned(
+          right: 6,
+          top: 6,
+          child: CircleAvatar(
+            radius: 8,
+            backgroundColor: Colors.blue,
+            child: Text(
+              '${cartItems.length}',
+              style: const TextStyle(
+                fontSize: 10,
+                color: Colors.white,
               ),
-              if (cartItems.isNotEmpty)
-                Positioned(
-                  right: 6,
-                  top: 6,
-                  child: CircleAvatar(
-                    radius: 8,
-                    backgroundColor: Colors.blue,
-                    child: Text(
-                      '${cartItems.length}',
-                      style: const TextStyle(
-                        fontSize: 10,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
-                ),
-            ],
+            ),
           ),
-        ],
+        ),
+    ],
+  ),
+],
       ),
 
       body: SingleChildScrollView(
@@ -464,6 +483,7 @@ class _NovellePageState extends State<NovellePage> {
                         style: TextStyle(
                           color: Colors.blue,
                           fontSize: 12,
+                        
                         ),
                       ),
                     ),
