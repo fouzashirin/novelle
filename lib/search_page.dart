@@ -60,12 +60,12 @@ class _SearchPageState extends State<SearchPage> {
 
                       return ListTile(
                         leading: Image.network(
-                          product['image'],
+                          product["image"],
                           width: 60,
                           height: 60,
                           fit: BoxFit.cover,
                         ),
-                        title: Text(product['name']),
+                        title: Text(product["name"]),
                         subtitle: Text(
                           '₹${product['price']}',
                         ),
