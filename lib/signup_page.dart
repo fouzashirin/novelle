@@ -478,7 +478,7 @@ class _SignupPageState extends State<SignupPage> {
                     'Please select your date of birth',
                     style: TextStyle(
                       color: Colors.grey,
-                      fontSize: 12,
+                      fontSize: 12.5,
                     ),
                   ),
                 ),
